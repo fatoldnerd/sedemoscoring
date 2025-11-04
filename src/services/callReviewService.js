@@ -6,6 +6,7 @@ import {
   getDoc,
   getDocs,
   updateDoc,
+  deleteDoc,
   query,
   where,
   orderBy,
@@ -167,4 +168,14 @@ export const recalculateCallReviewStatus = async (callReviewId, scorecards) => {
   }
 
   await updateCallReviewStatus(callReviewId, newStatus);
+};
+
+/**
+ * Delete a call review
+ * @param {string} callReviewId - Call review document ID
+ * @returns {Promise<void>}
+ */
+export const deleteCallReview = async (callReviewId) => {
+  const callReviewRef = doc(db, 'callReviews', callReviewId);
+  await deleteDoc(callReviewRef);
 };

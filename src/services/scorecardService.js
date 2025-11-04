@@ -6,6 +6,7 @@ import {
   getDoc,
   getDocs,
   updateDoc,
+  deleteDoc,
   query,
   where,
   Timestamp
@@ -47,6 +48,12 @@ export const createBlankScorecards = async (callReviewId, seId) => {
       scores: blankScores,
       comments: blankComments
     };
+
+    // Add AI-specific fields for AI scorecards
+    if (scorerType === 'AI') {
+      scorecard.demoRating = null;
+      scorecard.coachingReport = null;
+    }
 
     const docRef = await addDoc(scorecardsRef, scorecard);
     createdIds.push(docRef.id);
@@ -190,4 +197,23 @@ export const getScorecardsForSE = async (seId) => {
     id: doc.id,
     ...doc.data()
   }));
+};
+
+/**
+ * Delete all scorecards for a specific call review
+ * @param {string} callReviewId - Call review document ID
+ * @returns {Promise<void>}
+ */
+export const deleteScorecardsByCallReviewId = async (callReviewId) => {
+  const scorecardsRef = collection(db, 'scorecards');
+  const q = query(scorecardsRef, where('callReviewId', '==', callReviewId));
+
+  const querySnapshot = await getDocs(q);
+
+  // Delete all scorecards in parallel
+  const deletePromises = querySnapshot.docs.map(doc =>
+    deleteDoc(doc.ref)
+  );
+
+  await Promise.all(deletePromises);
 };

@@ -63,19 +63,27 @@ service cloud.firestore {
         && (request.resource.data.managerId == null
             || exists(/databases/$(database)/documents/users/$(request.resource.data.managerId)));
 
-      // Managers can create call reviews for SEs they manage
+      // TEMPORARY FOR TESTING: Managers can create call reviews for ANY SE
+      // TODO: Restore strict rule after testing: && managesSE(request.resource.data.seId)
       allow create: if isAuthenticated()
         && exists(/databases/$(database)/documents/users/$(request.auth.uid))
         && isManager()
-        && managesSE(request.resource.data.seId)
         && request.resource.data.managerId == request.auth.uid;
+
+      // ORIGINAL STRICT RULE (commented out for testing):
+      // Managers can create call reviews for SEs they manage
+      // allow create: if isAuthenticated()
+      //   && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+      //   && isManager()
+      //   && managesSE(request.resource.data.seId)
+      //   && request.resource.data.managerId == request.auth.uid;
 
       // SEs can read/update their own call reviews
       allow read, update: if isAuthenticated()
         && resource.data.seId == request.auth.uid;
 
-      // Managers can read/update all call reviews (not just their managed SEs)
-      allow read, update: if isAuthenticated()
+      // Managers can read/update/delete all call reviews (not just their managed SEs)
+      allow read, update, delete: if isAuthenticated()
         && exists(/databases/$(database)/documents/users/$(request.auth.uid))
         && isManager();
     }
@@ -91,13 +99,33 @@ service cloud.firestore {
         return get(/databases/$(database)/documents/callReviews/$(request.resource.data.callReviewId)).data;
       }
 
+      // Helper to validate AI-specific fields
+      function isValidAIScorecard(data) {
+        // AI scorecards must have demoRating (1-10) and coachingReport (string) if submitted
+        // If not submitted (submittedAt == null), these fields should be null
+        return data.scorerType == 'AI' && (
+          (data.submittedAt == null && data.demoRating == null && data.coachingReport == null) ||
+          (data.submittedAt != null && data.demoRating is number && data.demoRating >= 1 && data.demoRating <= 10 && data.coachingReport is string)
+        );
+      }
+
+      // TEMPORARY FOR TESTING: Allow managers to create blank scorecards for any SE
+      // TODO: Restore strict rule after testing (managers should only create for managed SEs)
+      allow create: if isAuthenticated()
+        && isManager()
+        && request.resource.data.totalScore == 0
+        && request.resource.data.submittedAt == null
+        && request.resource.data.scorerType in ['SE', 'Manager', 'AI']
+        && (request.resource.data.scorerType != 'AI' || isValidAIScorecard(request.resource.data));
+
       // Allow SEs to create ALL THREE blank scorecards (SE, Manager, AI) when creating a new call review
       // This is for initial setup only - blank scorecards with totalScore = 0 and submittedAt = null
       allow create: if isAuthenticated()
         && request.resource.data.seId == request.auth.uid
         && request.resource.data.totalScore == 0
         && request.resource.data.submittedAt == null
-        && request.resource.data.scorerType in ['SE', 'Manager', 'AI'];
+        && request.resource.data.scorerType in ['SE', 'Manager', 'AI']
+        && (request.resource.data.scorerType != 'AI' || isValidAIScorecard(request.resource.data));
 
       // SEs can only update their own SE scorecard
       allow update: if isAuthenticated()
@@ -105,19 +133,33 @@ service cloud.firestore {
         && resource.data.scorerType == 'SE'
         && request.resource.data.scorerType == 'SE'; // Prevent changing scorerType
 
-      // Managers can create/update scorecards where they manage the SE and scorerType is 'Manager'
+      // TEMPORARY FOR TESTING: Managers can create/update scorecards for ANY SE
+      // TODO: Restore strict rules after testing: && managesSE(request.resource.data.seId)
       allow create: if isAuthenticated()
         && exists(/databases/$(database)/documents/users/$(request.auth.uid))
         && isManager()
-        && managesSE(request.resource.data.seId)
         && request.resource.data.scorerType == 'Manager';
 
       allow update: if isAuthenticated()
         && exists(/databases/$(database)/documents/users/$(request.auth.uid))
         && isManager()
-        && managesSE(resource.data.seId)
         && resource.data.scorerType == 'Manager'
         && request.resource.data.scorerType == 'Manager'; // Prevent changing scorerType
+
+      // ORIGINAL STRICT RULES (commented out for testing):
+      // Managers can create/update scorecards where they manage the SE and scorerType is 'Manager'
+      // allow create: if isAuthenticated()
+      //   && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+      //   && isManager()
+      //   && managesSE(request.resource.data.seId)
+      //   && request.resource.data.scorerType == 'Manager';
+      //
+      // allow update: if isAuthenticated()
+      //   && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+      //   && isManager()
+      //   && managesSE(resource.data.seId)
+      //   && resource.data.scorerType == 'Manager'
+      //   && request.resource.data.scorerType == 'Manager'; // Prevent changing scorerType
 
       // AI scorecards (scorerType == 'AI') can only be written by Cloud Functions
       // This is implicitly enforced by not having an allow rule for clients
@@ -128,8 +170,8 @@ service cloud.firestore {
       allow read: if isAuthenticated()
         && getCallReview().seId == request.auth.uid;
 
-      // Managers can read all scorecards
-      allow read: if isAuthenticated()
+      // Managers can read/delete all scorecards
+      allow read, delete: if isAuthenticated()
         && exists(/databases/$(database)/documents/users/$(request.auth.uid))
         && isManager();
     }

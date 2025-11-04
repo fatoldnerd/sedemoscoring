@@ -75,6 +75,7 @@ npm run lint               # Lint functions code
    - `callReviewId`, `seId`, `scorerType` ("SE" | "Manager" | "AI")
    - `scores` (nested object), `comments`, `quotes`, `totalScore`
    - `submittedAt` timestamp
+   - **AI scorecards only**: `demoRating` (1-10 holistic rating), `coachingReport` (full Markdown coaching report)
 
 **Relationships:**
 ```
@@ -85,16 +86,24 @@ User (Manager)
 
 ### Scoring System
 
-**100-Point Universal Scorecard:**
+**100-Point Universal Scorecard (with DemoCoachAI Methodology):**
 1. **Introduction** (10 pts): credibility (2), priorities (5), roadmap (3)
 2. **Consultative Selling** (40 pts): story (10), featureTour (10), terminology (5), functionality (10), tailoring (5)
 3. **Key Workflows** (40 pts): confirmValue (15), connectDots (15), painResolved (10)
 4. **Close** (10 pts): priorityTopics (2), valuePillar (5), deliverables (3)
 
+**AI Scoring Methodology:**
+AI analysis is powered by DemoCoachAI, which evaluates demos through two proven frameworks:
+- **Peter Cohan's "Great Demo!"** - Focus on Critical Business Issues (CBI), "Do the Last Thing First," avoid "Harbor Tours"
+- **Demo2Win** - Storytelling, establish credibility, maintain control
+
 Each scorecard includes:
-- Section-level scores and comments
+- Section-level scores and comments (with Cohan/2Win coaching principles)
 - Supporting quotes from transcript
 - Total score (0-100)
+- **AI scorecards also include:**
+  - Demo Rating (1-10): Holistic quality rating (1="Harbor Tour", 10="Stunning Great Demo!")
+  - Coaching Report: Full Markdown report with Executive Summary, Top 3 Wins, Top 3 Fixes
 
 ### Call Review Workflow
 
@@ -105,9 +114,9 @@ Each scorecard includes:
 
 **2. AI Scoring** ([functions/index.js](functions/index.js))
    - `generateAIScore` function triggers on callReview creation
-   - Analyzes transcript with Gemini 2.0 Flash
+   - Analyzes transcript with Gemini 2.0 Flash using DemoCoachAI methodology
    - Includes retry logic for 503 errors (up to 3 retries, 60s delays)
-   - Updates AI scorecard with scores, comments, quotes
+   - Updates AI scorecard with scores, comments, quotes, demoRating, and coachingReport
 
 **3. SE Self-Scoring** ([ScoringPage.jsx](src/pages/ScoringPage.jsx))
    - SE fills out scorecard for their own call
@@ -136,6 +145,7 @@ Each scorecard includes:
 - TEMPORARY: Users can update their own role (for manager setup - TODO: remove after brad.towers@simprogroup.com and bradptowers@gmail.com are set as managers)
 - SEs can create call reviews with null or valid managerId
 - SEs create all 3 blank scorecards initially (totalScore=0, submittedAt=null)
+- AI scorecards must include `demoRating` (1-10) and `coachingReport` (string) when submitted
 - Only Cloud Functions can update AI scorecards
 
 ## File Structure
@@ -231,11 +241,18 @@ firebase functions:secrets:set GEMINI_API_KEY
 
 ## Important Implementation Notes
 
-### Gemini AI Prompt
-The scoring prompt in [functions/index.js](functions/index.js) is the source of truth for:
-- Scoring criteria definitions
+### DemoCoachAI Gemini Prompt
+The DemoCoachAI scoring prompt in [functions/index.js](functions/index.js) is the source of truth for:
+- Scoring criteria definitions (100-point rubric)
 - Point allocations per item
-- Expected JSON response schema
+- Expected JSON response schema (including `demoRating` and `coachingReport`)
+- Cohan's "Great Demo!" and Demo2Win methodology integration
+
+The AI acts as "DemoCoachAI" - an encouraging, expert, direct coach that evaluates demos through:
+- **Peter Cohan's Principles**: CBI focus, "Do the Last Thing First," avoid Harbor Tours
+- **Demo2Win Principles**: Storytelling, credibility, control
+
+Response includes both structured JSON (for UI display) and a full Markdown coaching report
 
 If scoring criteria change, update:
 1. `systemInstruction` in [functions/index.js](functions/index.js)

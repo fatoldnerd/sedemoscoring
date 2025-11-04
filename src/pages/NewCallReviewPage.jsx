@@ -211,6 +211,11 @@ function NewCallReviewPage() {
         if (!formData.selectedSeId) {
           throw new Error('Please select an SE');
         }
+        // Validate that selectedSeId is a valid managed SE
+        const isValidSE = managedSEs.some(se => se.id === formData.selectedSeId);
+        if (!isValidSE) {
+          throw new Error('Selected SE is not a valid managed SE. Please select a different SE.');
+        }
         seId = formData.selectedSeId;
         managerId = currentUser.uid;
       } else {
@@ -287,23 +292,27 @@ function NewCallReviewPage() {
                     <svg className="w-5 h-5 mr-2 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                     </svg>
-                    Select SE *
+                    Sales Engineer *
                   </label>
-                  <select
-                    id="selectedSeId"
-                    name="selectedSeId"
-                    value={formData.selectedSeId}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-primary-100 focus:border-primary-400 transition-all duration-200 bg-white shadow-sm hover:border-primary-300 dark:bg-dark-bg dark:border-dark-border dark:text-dark-text dark:hover:border-primary-600"
-                  >
-                    <option value="">-- Select an SE --</option>
-                    {managedSEs.map(se => (
-                      <option key={se.id} value={se.id}>
-                        {se.name} ({se.email})
-                      </option>
-                    ))}
-                  </select>
+                  {managedSEs.length === 0 ? (
+                    <div className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-gray-500 bg-gray-50 dark:bg-dark-bg dark:border-dark-border dark:text-dark-text-secondary">
+                      No managed SEs found. Please assign SEs in the admin setup first.
+                    </div>
+                  ) : (
+                    <select
+                      id="selectedSeId"
+                      name="selectedSeId"
+                      value={formData.selectedSeId}
+                      onChange={handleChange}
+                      required
+                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-primary-100 focus:border-primary-400 transition-all duration-200 bg-white shadow-sm hover:border-primary-300 dark:bg-dark-bg dark:border-dark-border dark:text-dark-text dark:hover:border-primary-600"
+                    >
+                      <option value="">Select an SE...</option>
+                      {managedSEs.map(se => (
+                        <option key={se.id} value={se.id}>{se.name || se.email}</option>
+                      ))}
+                    </select>
+                  )}
                 </div>
               )}
 

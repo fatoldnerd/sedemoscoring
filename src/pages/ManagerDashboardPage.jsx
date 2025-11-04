@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { collection, query, where, getDocs, doc, updateDoc, arrayUnion, arrayRemove } from 'firebase/firestore';
 import { db } from '../config/firebase';
+import { deleteCallReview } from '../services/callReviewService';
+import { deleteScorecardsByCallReviewId } from '../services/scorecardService';
 import Navbar from '../components/Navbar';
 
 export default function ManagerDashboardPage() {
@@ -148,6 +150,34 @@ export default function ManagerDashboardPage() {
       alert('Failed to remove SE. Please try again.');
     } finally {
       setTeamLoading(false);
+    }
+  };
+
+  const handleDeleteCallReview = async (reviewId, customerName) => {
+    // Show confirmation dialog
+    const confirmed = window.confirm(
+      `Are you sure you want to delete the call review for "${customerName}"?\n\nThis will permanently delete:\n• The call review\n• All associated scorecards (SE, Manager, AI)\n\nThis action cannot be undone.`
+    );
+
+    if (!confirmed) return;
+
+    setLoading(true);
+    try {
+      // First delete all associated scorecards
+      await deleteScorecardsByCallReviewId(reviewId);
+
+      // Then delete the call review
+      await deleteCallReview(reviewId);
+
+      // Refresh dashboard data
+      await fetchDashboardData();
+
+      alert('Call review deleted successfully.');
+    } catch (error) {
+      console.error('Error deleting call review:', error);
+      alert('Failed to delete call review. Please try again.');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -362,6 +392,15 @@ export default function ManagerDashboardPage() {
                       >
                         View Details
                       </Link>
+                      <button
+                        onClick={() => handleDeleteCallReview(review.id, review.customerName)}
+                        className="inline-flex items-center px-6 py-3 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 font-semibold rounded-xl hover:bg-red-200 dark:hover:bg-red-900/50 transition-all duration-200 transform hover:scale-105 group"
+                        title="Delete call review"
+                      >
+                        <svg className="w-5 h-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -410,13 +449,22 @@ export default function ManagerDashboardPage() {
                             </div>
                           </div>
                         </div>
-                        <div className="ml-4">
+                        <div className="flex items-center space-x-2 ml-4">
                           <Link
                             to={`/calls/${review.id}/details`}
                             className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-green-600 to-emerald-600 text-white font-bold rounded-xl hover:from-green-700 hover:to-emerald-700 shadow-soft hover:shadow-medium transition-all duration-200 transform hover:scale-105"
                           >
                             View & Coach
                           </Link>
+                          <button
+                            onClick={() => handleDeleteCallReview(review.id, review.customerName)}
+                            className="inline-flex items-center px-6 py-3 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 font-semibold rounded-xl hover:bg-red-200 dark:hover:bg-red-900/50 transition-all duration-200 transform hover:scale-105 group"
+                            title="Delete call review"
+                          >
+                            <svg className="w-5 h-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                          </button>
                         </div>
                       </div>
                     </div>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { signInWithEmail, signInWithGoogle } from '../services/authService';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
+import { useAuth } from '../hooks/useAuth';
 import { useDarkMode } from '../contexts/DarkModeContext';
 
 const LoginPage = () => {
@@ -9,7 +9,10 @@ const LoginPage = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
   const { isDarkMode } = useDarkMode();
+  const { loginWithGoogle, loginWithEmail } = useAuth();
+  const redirectPath = location.state?.from?.pathname || '/dashboard';
 
   const getErrorMessage = (errorCode) => {
     switch (errorCode) {
@@ -21,6 +24,8 @@ const LoginPage = () => {
         return 'Invalid email address.';
       case 'auth/popup-closed-by-user':
         return 'Sign-in popup was closed before completing.';
+      case 'auth/popup-blocked':
+        return 'Your browser blocked the Google sign-in popup. Please allow popups or try again.';
       case 'auth/too-many-requests':
         return 'Too many failed attempts. Please try again later.';
       default:
@@ -39,8 +44,8 @@ const LoginPage = () => {
 
     setLoading(true);
     try {
-      await signInWithEmail(email, password);
-      navigate('/dashboard');
+      await loginWithEmail(email, password);
+      navigate(redirectPath, { replace: true });
     } catch (err) {
       setError(getErrorMessage(err.code));
     } finally {
@@ -52,9 +57,14 @@ const LoginPage = () => {
     setError('');
     setLoading(true);
     try {
-      await signInWithGoogle();
-      navigate('/dashboard');
+      await loginWithGoogle();
+      navigate(redirectPath, { replace: true });
     } catch (err) {
+      if (err?.code === 'auth/popup-blocked') {
+        // Fall back to redirect flow for browsers that block popups
+        await loginWithGoogle('redirect');
+        return;
+      }
       setError(getErrorMessage(err.code));
     } finally {
       setLoading(false);

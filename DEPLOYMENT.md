@@ -48,10 +48,10 @@ In your Firebase project:
 
 ### 2.1 Configure Environment Variables
 
-Create a `.env` file in the project root:
+Create a `.env` (or `.env.development`) file in the project root:
 
 ```bash
-cp .env.example .env
+cp env.example .env
 ```
 
 Edit `.env` and add your Firebase config:
@@ -63,7 +63,10 @@ VITE_FIREBASE_PROJECT_ID=your_project_id
 VITE_FIREBASE_STORAGE_BUCKET=your_project.appspot.com
 VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
 VITE_FIREBASE_APP_ID=your_app_id
+VITE_FIREBASE_MEASUREMENT_ID=your_ga4_measurement_id_optional
 ```
+
+You can maintain separate `.env.development` and `.env.production` files so local builds can point at a dev Firebase project while CI/CD uses production secrets.
 
 ### 2.2 Install Dependencies
 
@@ -191,6 +194,8 @@ firebase deploy --only hosting
 
 Your app will be available at: `https://your-project-id.web.app`
 
+> Tip: If you maintain multiple Firebase projects, run `firebase use dev` or `firebase use prod` (aliases defined in `.firebaserc`) before deploying, or pass `--project <project-id>` with the deploy command.
+
 ## Step 7: Test the Application
 
 ### 7.1 Test as SE
@@ -209,6 +214,37 @@ Your app will be available at: `https://your-project-id.web.app`
 4. Complete manager score
 5. View coaching view with tri-column comparison
 6. View team analytics
+
+## Optional: GitHub Actions for Hosting
+
+Automate Hosting deployments on every push to `main`:
+
+```yaml
+name: Deploy Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - run: npm ci
+      - run: npm run build
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: '${{ secrets.GITHUB_TOKEN }}'
+          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}'
+          channelId: live
+          projectId: ${{ secrets.FIREBASE_PROJECT_ID }}
+```
+
+Create a Service Account with the `Firebase Hosting Admin` role, download the JSON credentials, and store it in GitHub as the `FIREBASE_SERVICE_ACCOUNT` secret. Set `FIREBASE_PROJECT_ID` to the production Firebase project ID.
 
 ## Maintenance & Updates
 

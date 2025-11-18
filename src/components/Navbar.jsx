@@ -1,17 +1,15 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../contexts/AuthContext';
+import { useAuth } from '../hooks/useAuth';
 import { useDarkMode } from '../contexts/DarkModeContext';
-import { signOut } from 'firebase/auth';
-import { auth } from '../config/firebase';
 
 export default function Navbar() {
-  const { currentUser, userProfile } = useAuth();
+  const { currentUser, userProfile, logout } = useAuth();
   const { isDarkMode, toggleDarkMode } = useDarkMode();
   const navigate = useNavigate();
 
   const handleSignOut = async () => {
     try {
-      await signOut(auth);
+      await logout();
       navigate('/login');
     } catch (error) {
       console.error('Error signing out:', error);

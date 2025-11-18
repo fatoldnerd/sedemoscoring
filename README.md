@@ -153,9 +153,21 @@ sedemoscoring/
 
 2. **Configure environment:**
    ```bash
-   cp .env.example .env
-   # Edit .env with your Firebase config
+   cp env.example .env
+   # or create .env.development / .env.production as needed
    ```
+
+   | Key | Description |
+   | --- | ----------- |
+   | `VITE_FIREBASE_API_KEY` | API key from Firebase console |
+   | `VITE_FIREBASE_AUTH_DOMAIN` | Auth domain (e.g., `project.firebaseapp.com`) |
+   | `VITE_FIREBASE_PROJECT_ID` | Firebase project ID |
+   | `VITE_FIREBASE_STORAGE_BUCKET` | Storage bucket (often `project.appspot.com`) |
+   | `VITE_FIREBASE_MESSAGING_SENDER_ID` | Sender ID from Firebase settings |
+   | `VITE_FIREBASE_APP_ID` | App ID from Firebase settings |
+   | `VITE_FIREBASE_MEASUREMENT_ID` | Optional GA4 Measurement ID |
+
+   These keys are read in `src/config/firebase.js` via `import.meta.env.*`, so restart Vite after editing.
 
 3. **Run development server:**
    ```bash
@@ -198,6 +210,13 @@ firebase deploy
 firebase deploy --only functions
 firebase deploy --only hosting
 firebase deploy --only firestore:rules
+```
+
+Firebase Hosting workflow:
+```bash
+npm run build
+firebase use dev   # or firebase use prod
+firebase deploy --only hosting
 ```
 
 ## Firebase Functions

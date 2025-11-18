@@ -1,7 +1,13 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { onAuthStateChanged } from 'firebase/auth';
-import { doc, getDoc, setDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
-import { auth, db } from '../config/firebase';
+import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { db } from '../config/firebase';
+import {
+  signInWithGooglePopup,
+  signInWithGoogleRedirect,
+  signInWithEmail as signInWithEmailPassword,
+  signOut as firebaseSignOut,
+  subscribeToAuthChanges
+} from '../services/authService';
 
 export const AuthContext = createContext();
 
@@ -17,7 +23,7 @@ export const AuthProvider = ({ children }) => {
       setLoading(false);
     }, 5000); // 5 second timeout
 
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+    const unsubscribe = subscribeToAuthChanges(async (user) => {
       clearTimeout(timeoutId); // Clear timeout if auth state changes
       setCurrentUser(user);
 
@@ -63,10 +69,24 @@ export const AuthProvider = ({ children }) => {
     };
   }, []);
 
+  const loginWithGoogle = (mode = 'popup') => {
+    if (mode === 'redirect') {
+      return signInWithGoogleRedirect();
+    }
+    return signInWithGooglePopup();
+  };
+
+  const loginWithEmail = (email, password) => signInWithEmailPassword(email, password);
+
+  const logout = () => firebaseSignOut();
+
   const value = {
     currentUser,
     userProfile,
     loading,
+    loginWithGoogle,
+    loginWithEmail,
+    logout,
   };
 
   return (

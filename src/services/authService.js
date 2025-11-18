@@ -1,8 +1,10 @@
 import {
   signInWithPopup,
+  signInWithRedirect,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  signOut as firebaseSignOut
+  signOut as firebaseSignOut,
+  onAuthStateChanged
 } from 'firebase/auth';
 import { auth, googleProvider } from '../config/firebase';
 
@@ -10,13 +12,20 @@ import { auth, googleProvider } from '../config/firebase';
  * Sign in with Google OAuth
  * @returns {Promise<User>} Firebase user object
  */
+export const signInWithGooglePopup = () => signInWithPopup(auth, googleProvider);
+
+/**
+ * Sign in with Google OAuth using redirect flow (for browsers that block popups)
+ * @returns {Promise<void>}
+ */
+export const signInWithGoogleRedirect = () => signInWithRedirect(auth, googleProvider);
+
+/**
+ * Backwards compatible alias for popup sign-in
+ */
 export const signInWithGoogle = async () => {
-  try {
-    const result = await signInWithPopup(auth, googleProvider);
-    return result.user;
-  } catch (error) {
-    throw error;
-  }
+  const result = await signInWithGooglePopup();
+  return result.user;
 };
 
 /**
@@ -53,13 +62,7 @@ export const signInWithEmail = async (email, password) => {
  * Sign out current user
  * @returns {Promise<void>}
  */
-export const signOut = async () => {
-  try {
-    await firebaseSignOut(auth);
-  } catch (error) {
-    throw error;
-  }
-};
+export const signOut = () => firebaseSignOut(auth);
 
 /**
  * Get current authenticated user
@@ -68,3 +71,10 @@ export const signOut = async () => {
 export const getCurrentUser = () => {
   return auth.currentUser;
 };
+
+/**
+ * Subscribe to Firebase auth state changes
+ * @param {(user: import('firebase/auth').User|null) => void} callback
+ * @returns {() => void} unsubscribe function
+ */
+export const subscribeToAuthChanges = (callback) => onAuthStateChanged(auth, callback);

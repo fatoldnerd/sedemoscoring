@@ -1,9 +1,10 @@
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import LoadingSpinner from './LoadingSpinner';
 
 const ProtectedRoute = ({ children }) => {
   const { currentUser, loading } = useAuth();
+  const location = useLocation();
 
   console.log('ProtectedRoute:', { loading, currentUser: !!currentUser });
 
@@ -30,7 +31,7 @@ const ProtectedRoute = ({ children }) => {
 
   if (!currentUser) {
     console.log('ProtectedRoute: No user, redirecting to login');
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/login" replace state={{ from: location }} />;
   }
 
   console.log('ProtectedRoute: User authenticated, rendering children');

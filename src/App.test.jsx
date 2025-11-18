@@ -2,12 +2,33 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render } from '@testing-library/react';
 import App from './App';
 import { AuthProvider } from './contexts/AuthContext';
+import { DarkModeProvider } from './contexts/DarkModeContext';
 
 // Mock Firebase
 vi.mock('./config/firebase', () => ({
   auth: {},
   db: {},
   googleProvider: {},
+}));
+
+vi.mock('mammoth', () => ({
+  default: {
+    extractRawText: () => Promise.resolve({ value: '' }),
+  },
+}));
+
+vi.mock('pdfjs-dist', () => ({
+  GlobalWorkerOptions: { workerSrc: '' },
+  version: 'test',
+  getDocument: () => ({
+    promise: Promise.resolve({
+      numPages: 1,
+      getPage: () =>
+        Promise.resolve({
+          getTextContent: () => Promise.resolve({ items: [] }),
+        }),
+    }),
+  }),
 }));
 
 // Mock Firebase auth functions
@@ -38,9 +59,11 @@ vi.mock('firebase/firestore', () => ({
 describe('App', () => {
   it('renders without crashing', () => {
     render(
-      <AuthProvider>
-        <App />
-      </AuthProvider>
+      <DarkModeProvider>
+        <AuthProvider>
+          <App />
+        </AuthProvider>
+      </DarkModeProvider>
     );
 
     // Simple assertion - just verify it rendered

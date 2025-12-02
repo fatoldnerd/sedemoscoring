@@ -1,0 +1,302 @@
+{
+  "meta": {
+    "description": "High-level design system blueprint inferred from Simpro marketing and SE homebase dashboards. Intended to restyle the existing app without changing functionality.",
+    "source_screens": [
+      "design-inspiration/style-1.png",
+      "design-inspiration/style-2.png"
+    ],
+    "conflict_resolution_notes": "Where the two screenshots differed (e.g., hero typography scale, spacing tightness), this design favors the marketing hero (style-2) as the more modern baseline: larger display type, more generous vertical spacing, and bolder CTAs, while keeping the more minimal card layouts from the SE homebase dashboard."
+  },
+  "layout": {
+    "page": {
+      "max_content_width_px": 1200,
+      "page_padding_x_desktop_px": 64,
+      "page_padding_x_tablet_px": 32,
+      "page_padding_x_mobile_px": 16,
+      "section_vertical_padding_desktop_px": 96,
+      "section_vertical_padding_mobile_px": 48,
+      "header_height_px": 72,
+      "footer_height_min_px": 72,
+      "grid_columns_desktop": 12,
+      "grid_gutter_px": 24
+    },
+    "bands": {
+      "structure": [
+        "top_nav",
+        "hero_band",
+        "content_band",
+        "secondary_band_optional",
+        "footer_band"
+      ],
+      "top_nav": {
+        "background": "brand.navy",
+        "alignment": "logo_left_nav_center_ctas_right",
+        "height_px": 72
+      },
+      "hero_band": {
+        "background": "brand.yellow",
+        "layout": "two_column",
+        "column_split_desktop": "3fr_text : 2fr_visual",
+        "content_alignment": "left",
+        "vertical_padding_desktop_px": 96,
+        "vertical_padding_mobile_px": 64
+      },
+      "content_band": {
+        "background": "background.page",
+        "layout": "card_grid",
+        "vertical_padding_desktop_px": 80,
+        "vertical_padding_mobile_px": 40
+      },
+      "footer_band": {
+        "background": "brand.navy_dark",
+        "content_alignment": "center",
+        "vertical_padding_px": 40
+      }
+    },
+    "card_grid": {
+      "columns_desktop": 3,
+      "columns_large_desktop": 4,
+      "columns_tablet": 2,
+      "columns_mobile": 1,
+      "gap_px": 24,
+      "card_min_width_px": 280
+    },
+    "spacing_scale_px": {
+      "xs": 4,
+      "sm": 8,
+      "md": 12,
+      "lg": 16,
+      "xl": 24,
+      "xxl": 32,
+      "xxxl": 48
+    }
+  },
+  "typography": {
+    "font_families": {
+      "display": "\"Montserrat\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "body": "\"Montserrat\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    },
+    "scale_px": {
+      "display": 48,
+      "h1": 40,
+      "h2": 32,
+      "h3": 24,
+      "eyebrow": 12,
+      "body_lg": 18,
+      "body": 16,
+      "body_sm": 14,
+      "button": 14,
+      "caption": 12
+    },
+    "weights": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700,
+      "black": 800
+    },
+    "line_heights": {
+      "display": 1.05,
+      "heading": 1.15,
+      "body": 1.5,
+      "tight": 1.2
+    },
+    "usage": {
+      "hero_title": {
+        "size_token": "display",
+        "weight_token": "black",
+        "text_transform": "uppercase",
+        "letter_spacing_em": 0.04
+      },
+      "section_title": {
+        "size_token": "h2",
+        "weight_token": "black",
+        "text_transform": "uppercase",
+        "letter_spacing_em": 0.06
+      },
+      "card_title": {
+        "size_token": "h3",
+        "weight_token": "semibold",
+        "text_transform": "none",
+        "letter_spacing_em": 0
+      },
+      "body_primary": {
+        "size_token": "body",
+        "weight_token": "regular",
+        "text_transform": "none"
+      },
+      "eyebrow_label": {
+        "size_token": "eyebrow",
+        "weight_token": "bold",
+        "text_transform": "uppercase",
+        "letter_spacing_em": 0.12
+      },
+      "button_label": {
+        "size_token": "button",
+        "weight_token": "bold",
+        "text_transform": "uppercase",
+        "letter_spacing_em": 0.08
+      }
+    }
+  },
+  "colors": {
+    "brand": {
+      "navy": "#001B3F",
+      "navy_dark": "#000F26",
+      "navy_light": "#123867",
+      "yellow": "#FFC72C",
+      "yellow_dark": "#E0A800"
+    },
+    "neutrals": {
+      "white": "#FFFFFF",
+      "gray_50": "#F5F7FB",
+      "gray_100": "#E1E5F0",
+      "gray_200": "#C6CCDA",
+      "gray_600": "#5B6478",
+      "gray_900": "#111827"
+    },
+    "semantic": {
+      "primary": "brand.navy",
+      "primary_alt": "brand.navy_dark",
+      "primary_text_on": "neutrals.white",
+      "accent": "brand.yellow",
+      "accent_text_on": "brand.navy",
+      "background_page": "neutrals.gray_50",
+      "background_hero": "brand.yellow",
+      "background_surface": "neutrals.white",
+      "background_surface_muted": "neutrals.gray_50",
+      "border_subtle": "neutrals.gray_100",
+      "border_strong": "brand.navy",
+      "text_primary": "brand.navy",
+      "text_secondary": "neutrals.gray_600",
+      "text_on_dark": "neutrals.white",
+      "success": "#23C26A",
+      "success_text_on": "neutrals.white",
+      "warning": "brand.yellow",
+      "warning_text_on": "brand.navy",
+      "danger": "#D7263D",
+      "danger_text_on": "neutrals.white",
+      "info": "#1D73E8",
+      "badge_muted_bg": "#F0F2F8",
+      "badge_muted_text": "neutrals.gray_600"
+    }
+  },
+  "radii": {
+    "none": 0,
+    "sm": 2,
+    "md": 4,
+    "lg": 8,
+    "xl": 12,
+    "pill": 9999
+  },
+  "shadows": {
+    "card_level_1": "0 8px 16px rgba(0, 0, 0, 0.10)",
+    "card_hover": "0 12px 24px rgba(0, 0, 0, 0.18)",
+    "nav_elevation": "0 2px 4px rgba(0, 0, 0, 0.24)",
+    "focus_ring": "0 0 0 2px rgba(255, 199, 44, 0.7)"
+  },
+  "surfaces": {
+    "top_nav": {
+      "background_color_token": "brand.navy",
+      "text_color_token": "neutrals.white",
+      "density": "medium",
+      "border_bottom": false,
+      "shadow_token": "nav_elevation"
+    },
+    "hero": {
+      "background_color_token": "brand.yellow",
+      "text_color_token": "brand.navy",
+      "layout": "two_column",
+      "include_supporting_metrics_row": true
+    },
+    "page_background": {
+      "default": "neutrals.gray_50",
+      "alt": "neutrals.white"
+    },
+    "card": {
+      "background_color_token": "neutrals.white",
+      "border_color_token": "neutrals.gray_100",
+      "shadow_token": "card_level_1",
+      "radius_token": "lg",
+      "padding_block_px": 24,
+      "padding_inline_px": 24
+    },
+    "card_highlight": {
+      "background_color_token": "neutrals.white",
+      "border_color_token": "brand.yellow",
+      "shadow_token": "card_hover"
+    },
+    "footer": {
+      "background_color_token": "brand.navy_dark",
+      "text_color_token": "neutrals.white",
+      "border_top": false
+    }
+  },
+  "components": {
+    "button_primary": {
+      "background_color_token": "brand.navy",
+      "text_color_token": "neutrals.white",
+      "radius_token": "md",
+      "padding_inline_px": 24,
+      "padding_block_px": 12,
+      "font_style_token": "button_label",
+      "hover_background_color_token": "brand.navy_dark",
+      "focus_shadow_token": "focus_ring"
+    },
+    "button_secondary": {
+      "background_color_token": "brand.yellow",
+      "text_color_token": "brand.navy",
+      "radius_token": "md",
+      "padding_inline_px": 24,
+      "padding_block_px": 12,
+      "font_style_token": "button_label",
+      "hover_background_color_token": "brand.yellow_dark",
+      "focus_shadow_token": "focus_ring"
+    },
+    "button_ghost_on_dark": {
+      "background_color_token": null,
+      "border_color_token": "neutrals.white",
+      "text_color_token": "neutrals.white",
+      "radius_token": "md"
+    },
+    "pill_label": {
+      "background_color_token": "semantic.badge_muted_bg",
+      "text_color_token": "semantic.badge_muted_text",
+      "radius_token": "pill",
+      "font_style_token": "eyebrow_label",
+      "padding_inline_px": 10,
+      "padding_block_px": 4
+    },
+    "status_pill_success": {
+      "background_color_token": "semantic.success",
+      "text_color_token": "semantic.success_text_on",
+      "radius_token": "pill",
+      "font_style_token": "eyebrow_label"
+    },
+    "status_pill_warning": {
+      "background_color_token": "semantic.warning",
+      "text_color_token": "semantic.warning_text_on",
+      "radius_token": "pill",
+      "font_style_token": "eyebrow_label"
+    },
+    "dashboard_app_card": {
+      "surface_token": "card",
+      "header_layout": "stacked_title_meta",
+      "footer_layout": "cta_button_full_width",
+      "include_status_pill_top_right": true,
+      "icon_position": "top_left",
+      "spacing_body_to_footer_px": 16
+    }
+  },
+  "principles": {
+    "density": "Medium density with generous breathing room around sections and cards; nothing should feel cramped, especially in hero and dashboard grids.",
+    "hierarchy": "Use strong typographic hierarchy (all-caps display headlines, bold section titles, regular body copy) combined with color blocking (yellow hero, navy nav/footer, white cards) to guide attention.",
+    "contrast": "Lean into high contrast: deep navy against bright yellow or white, with minimal mid-tone backgrounds reserved for page chrome and subtle separators.",
+    "vibe": "Bold, confident, industrial-yet-polished aesthetic aimed at trades professionals: feels like heavy-duty equipment but with a modern SaaS layer.",
+    "layout": "Pages are organized into clear horizontal bands, each with a single purpose; inside bands, use centered content with a consistent max width and card grids for collections.",
+    "interaction": "Prefer simple, tactile interactions: color shifts, shadow/elevation changes, and clear focus rings instead of complex motion; primary CTAs should always stand out as solid buttons.",
+    "consistency": "Buttons, pills, cards, and nav elements should reuse the same radius and typography tokens; avoid introducing new shapes or colors that are not part of this system."
+  }
+}
+
+

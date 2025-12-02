@@ -1,71 +1,259 @@
 @import "tailwindcss";
 
-@theme {
-  /* Primary color palette (Sky Blue) */
-  --color-primary-50: #f0f9ff;
-  --color-primary-100: #e0f2fe;
-  --color-primary-200: #bae6fd;
-  --color-primary-300: #7dd3fc;
-  --color-primary-400: #38bdf8;
-  --color-primary-500: #0ea5e9;
-  --color-primary-600: #0284c7;
-  --color-primary-700: #0369a1;
-  --color-primary-800: #075985;
-  --color-primary-900: #0c4a6e;
+:root {
+  /* Primary Theme Colors - High Contrast Navy + Yellow */
+  --color-navy: #0f172a; /* Deep navy background */
+  --color-navy-dark: #0a0f1a;
+  --color-navy-light: #1e293b;
+  --color-yellow: #facc15; /* Strong yellow for CTAs */
+  --color-yellow-dark: #eab308;
+  --color-white: #ffffff;
+  --color-gray-25: #f9fafb;
+  --color-gray-50: #f3f4f6;
+  --color-gray-100: #e5e7eb; /* Light gray for text on navy */
+  --color-gray-200: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-600: #6b7280;
+  --color-gray-900: #1f2933; /* Dark text for yellow backgrounds */
+  --color-success: #21b26b;
+  --color-success-on: #ffffff;
+  --color-warning: #f4a300;
+  --color-warning-on: #1f2933;
+  --color-danger: #d7263d;
+  --color-danger-on: #ffffff;
 
-  /* Accent color palette (Purple) */
-  --color-accent-50: #faf5ff;
-  --color-accent-100: #f3e8ff;
-  --color-accent-200: #e9d5ff;
-  --color-accent-300: #d8b4fe;
-  --color-accent-400: #c084fc;
-  --color-accent-500: #a855f7;
-  --color-accent-600: #9333ea;
-  --color-accent-700: #7e22ce;
-  --color-accent-800: #6b21a8;
-  --color-accent-900: #581c87;
+  /* Apply Navy + Yellow theme throughout */
+  --color-background-page: #0f172a; /* Navy page background */
+  --color-background-hero: #facc15; /* Yellow hero sections */
+  --color-background-surface: #1e293b; /* Slightly lighter navy for cards */
+  --color-background-surface-muted: #1a202c;
+  --color-border-subtle: #334155;
+  --color-border-strong: #facc15; /* Yellow accent borders */
+  --color-text-body: #e5e7eb; /* Light gray text on navy */
+  --color-text-muted: #9ca3af;
+  --color-badge-muted-bg: #1e293b;
+  --color-badge-muted-text: #e5e7eb;
 
-  /* Dark mode colors */
-  --color-dark-bg: #1a1a1a;
-  --color-dark-card: #2d2d2d;
-  --color-dark-border: #404040;
-  --color-dark-text: #e5e5e5;
-  --color-dark-text-secondary: #a0a0a0;
+  --font-primary: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
 
-  /* Custom shadows */
-  --shadow-soft: 0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04);
-  --shadow-medium: 0 4px 20px -2px rgba(0, 0, 0, 0.08), 0 12px 28px -4px rgba(0, 0, 0, 0.05);
-  --shadow-strong: 0 10px 40px -5px rgba(0, 0, 0, 0.12), 0 20px 50px -8px rgba(0, 0, 0, 0.08);
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-xxl: 32px;
+  --spacing-xxxl: 48px;
 
-  /* Custom animations */
-  --animate-fade-in: fade-in 0.5s ease-in-out;
-  --animate-slide-up: slide-up 0.4s ease-out;
-  --animate-scale-in: scale-in 0.3s ease-out;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --shadow-card: 0 8px 16px rgba(0, 0, 0, 0.1);
+  --shadow-card-hover: 0 12px 24px rgba(0, 0, 0, 0.18);
+  --shadow-nav: 0 2px 4px rgba(0, 0, 0, 0.24);
+  --shadow-focus: 0 0 0 2px rgba(255, 199, 44, 0.7);
+}
 
-  @keyframes fade-in {
-    0% { opacity: 0; }
-    100% { opacity: 1; }
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-  @keyframes slide-up {
-    0% {
-      transform: translateY(10px);
-      opacity: 0;
-    }
-    100% {
-      transform: translateY(0);
-      opacity: 1;
-    }
-  }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #0f172a; /* Deep navy background */
+  color: #e5e7eb; /* Light gray text for contrast */
+  font-family: var(--font-primary);
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
 
-  @keyframes scale-in {
-    0% {
-      transform: scale(0.95);
-      opacity: 0;
-    }
-    100% {
-      transform: scale(1);
-      opacity: 1;
-    }
-  }
+h1,
+h2,
+h3,
+h4 {
+  margin-top: 0;
+  margin-bottom: var(--spacing-lg);
+  font-family: var(--font-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  color: #e5e7eb; /* Light headings on navy background */
+}
+
+h1 {
+  font-size: 40px;
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 32px;
+  font-weight: 800;
+}
+
+h3 {
+  font-size: 24px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+p,
+span,
+li {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+small {
+  font-size: 14px;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background-color: #0f172a; /* Deep navy app background */
+  color: #e5e7eb; /* Light text */
+}
+
+.app-shell > .page-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-xxl) var(--spacing-xxxl);
+}
+
+.section-band {
+  background-color: #1e293b; /* Slightly lighter navy for sections */
+  border: 1px solid #334155;
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xxl);
+  box-shadow: var(--shadow-card);
+  margin-bottom: var(--spacing-xxxl);
+  color: #e5e7eb; /* Light text in sections */
+}
+
+.section-band:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.hero-band {
+  background-color: #facc15; /* Yellow hero background */
+  color: #1f2933; /* Dark text on yellow */
+  padding: 96px var(--spacing-xxl);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  margin-bottom: var(--spacing-xxxl);
+}
+
+.hero-band h1 {
+  color: #1f2933; /* Dark heading on yellow */
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: var(--spacing-xs) var(--spacing-md);
+  background-color: #1e293b;
+  color: #e5e7eb;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+}
+
+.cta-button {
+  background-color: #facc15; /* Yellow CTA button */
+  color: #1f2933; /* Dark text on yellow */
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 12px 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: var(--shadow-nav);
+}
+
+.cta-button:hover {
+  background-color: #eab308; /* Darker yellow on hover */
+}
+
+.surface-card {
+  background-color: #1e293b; /* Lighter navy for cards */
+  border: 1px solid #334155;
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  box-shadow: var(--shadow-card);
+  color: #e5e7eb; /* Light text in cards */
+}
+
+.surface-card + .surface-card {
+  margin-top: var(--spacing-xl);
+}
+
+.text-muted {
+  color: #9ca3af; /* Muted light gray */
+}
+
+.pill-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xs) var(--spacing-lg);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pill-success {
+  background-color: var(--color-success);
+  color: var(--color-success-on);
+}
+
+.pill-warning {
+  background-color: #f4a300;
+  color: #1f2933; /* Dark text on warning yellow */
+}
+
+.pill-danger {
+  background-color: var(--color-danger);
+  color: var(--color-danger-on);
+}
+
+.focus-visible-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #facc15; /* Yellow focus ring */
+}
+
+/* Additional high-contrast utilities */
+a {
+  color: #facc15; /* Yellow links on navy */
+  text-decoration: underline;
+}
+
+a:hover {
+  color: #fde047; /* Lighter yellow on hover */
+}
+
+/* Ensure inputs are readable */
+input,
+textarea,
+select {
+  background-color: #1e293b;
+  color: #e5e7eb;
+  border: 1px solid #334155;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #facc15;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.3);
 }

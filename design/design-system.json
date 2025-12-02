@@ -1,0 +1,414 @@
+{
+  "meta": {
+    "source": "Expanded from design.json",
+    "description": "Complete AI-readable design system for Sedemoscoring that retains existing layout/content while layering in rules for brand, accessibility, spacing, and interactions."
+  },
+  "brand": {
+    "essence": {
+      "one_liner": "Bold, confident, polished millennial-industrial energy for Sales Engineers who lead impactful demos.",
+      "tone": ["assured", "precise", "supportive"],
+      "personality": ["in-control", "expert", "coachable"],
+      "keywords": ["confidence", "clarity", "structure", "momentum"]
+    },
+    "design_philosophy": "Borrow dramatic scale and spacing from the marketing hero while keeping the functional clarity of the SE dashboard. Use high-contrast color blocking and generous white space to let the tri-score data breathe without altering the underlying workflow.",
+    "hierarchy_rules": {
+      "hero_vs_body": "Display typography always leads; section titles use uppercase black weight, cards stay grounded with semibold H3. Reserve accent yellow for hero and CTA focus. White cards on navy backgrounds create emphasis and direct eye-led flows.",
+      "spacing_priority": "Use sectional padding (hero 96px, other content 80px) to separate bands, then rely on medium and large spacing inside cards. Avoid compressed spacing except for utility lists."
+    }
+  },
+  "colors": {
+    "palette": {
+      "base": {
+        "navy": "#001B44",
+        "navy-dark": "#000C24",
+        "navy-light": "#123E6B",
+        "yellow": "#FFC72C",
+        "yellow-dark": "#E0A400"
+      },
+      "neutrals": {
+        "white": "#FFFFFF",
+        "gray-25": "#FBFCFF",
+        "gray-50": "#F5F6FA",
+        "gray-100": "#E2E6F0",
+        "gray-200": "#C8CEDF",
+        "gray-400": "#8C94AA",
+        "gray-600": "#5B6478",
+        "gray-900": "#0F172E"
+      },
+      "semantic": {
+        "primary": "base.navy",
+        "primary-on": "neutrals.white",
+        "secondary": "base.navy_light",
+        "secondary-on": "neutrals.white",
+        "background": "neutrals.gray-50",
+        "surface": "neutrals.white",
+        "surface-elevated": "neutrals.gray-25",
+        "background-page": "neutrals.gray-50",
+        "background-hero": "base.yellow",
+        "background-surface": "neutrals.white",
+        "background-surface-muted": "neutrals.gray-25",
+        "border": "#D3DAEB",
+        "border-subtle": "#D3DAEB",
+        "border-strong": "base.navy",
+        "muted": "neutrals.gray-400",
+        "muted-on": "neutrals.white",
+        "success": "#21B26B",
+        "success-on": "neutrals.white",
+        "warning": "#F4A300",
+        "warning-on": "base.navy",
+        "danger": "#D7263D",
+        "danger-on": "neutrals.white",
+        "badge_muted_bg": "#EEF1FA",
+        "badge_muted_text": "neutrals.gray-600"
+      }
+    },
+    "tailwind_tokens": {
+      "brand": {
+        "navy": "bg-primary",
+        "navy-dark": "bg-primary-dark",
+        "yellow": "bg-accent",
+        "yellow-dark": "bg-accent-dark"
+      },
+      "semantic": {
+        "primary": "text-primary",
+        "accent": "text-accent",
+        "success": "text-success",
+        "warning": "text-warning",
+        "danger": "text-danger"
+      },
+      "background": {
+        "page": "bg-page",
+        "surface": "bg-surface",
+        "surface-muted": "bg-surface-elevated",
+        "hero": "bg-accent"
+      }
+    },
+    "usage_rules": [
+      "Hero sections always use #FFC72C backgrounds with #001B44 text for 8:1 contrast.",
+      "Cards use #FFFFFF or #FBFCFF surfaces with #D3DAEB borders and navy text; subtle shadows amplify elevation.",
+      "Accent yellow is reserved for primary CTAs, status chips, and highlights — never for long-form body text."
+    ]
+  },
+  "typography": {
+    "font_families": {
+      "primary": "\"Montserrat\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "fallback": "sans-serif"
+    },
+    "weights": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700,
+      "black": 800
+    },
+    "scale": {
+      "display": 48,
+      "h1": 40,
+      "h2": 32,
+      "h3": 24,
+      "body-lg": 18,
+      "body": 16,
+      "body-sm": 14,
+      "button": 14,
+      "caption": 12,
+      "eyebrow": 12
+    },
+    "line_heights": {
+      "display": 1.05,
+      "heading": 1.15,
+      "body": 1.5,
+      "tight": 1.2
+    },
+    "tracking": {
+      "hero": 0.04,
+      "section_title": 0.06,
+      "eyebrow": 0.12,
+      "button": 0.08,
+      "card_title": 0.0
+    },
+    "usage": {
+      "hero_title": {
+        "size": "display",
+        "weight": "black",
+        "case": "uppercase",
+        "tracking": "hero"
+      },
+      "section_title": {
+        "size": "h2",
+        "weight": "black",
+        "case": "uppercase",
+        "tracking": "section_title"
+      },
+      "card_title": {
+        "size": "h3",
+        "weight": "semibold",
+        "case": "normal",
+        "tracking": "card_title"
+      },
+      "body": {
+        "size": "body",
+        "weight": "regular",
+        "case": "sentence"
+      },
+      "buttons": {
+        "size": "button",
+        "weight": "bold",
+        "case": "uppercase",
+        "tracking": "button"
+      },
+      "eyebrow": {
+        "size": "eyebrow",
+        "weight": "bold",
+        "case": "uppercase",
+        "tracking": "eyebrow"
+      }
+    }
+  },
+  "spacing_layout": {
+    "scale_px": {
+      "xs": 4,
+      "sm": 8,
+      "md": 12,
+      "lg": 16,
+      "xl": 24,
+      "xxl": 32,
+      "xxxl": 48
+    },
+    "container_widths": {
+      "page_max": 1200,
+      "breakpoints": {
+        "desktop": 1200,
+        "tablet": 768,
+        "mobile": 480
+      }
+    },
+    "breakpoints": {
+      "desktop": "min-width: 1200px",
+      "tablet": "min-width: 768px and max-width: 1199px",
+      "mobile": "max-width: 767px"
+    },
+    "grid_rules": {
+      "columns": {
+        "desktop": 12,
+        "tablet": 8,
+        "mobile": 4
+      },
+      "gutter": 24,
+      "card_grid_columns": {
+        "desktop": 3,
+        "large_desktop": 4,
+        "tablet": 2,
+        "mobile": 1
+      },
+      "density": "Medium — limit cards to 3-4 columns per row and maintain at least 32px vertical gap between sections."
+    },
+    "layout_principles": [
+      "Band-based layout: top nav → hero → content → optional secondary → footer.",
+      "Hero columns are split 3fr text to 2fr visual on desktop; stack at tablet/mobile.",
+      "Maintain consistent horizontal padding (desktop 64px, tablet 32px, mobile 16px) and respect section padding (hero 96px desktop/64px mobile, content 80px/40px)."
+    ]
+  },
+  "surfaces": {
+    "radii": {
+      "none": 0,
+      "sm": 2,
+      "md": 4,
+      "lg": 8,
+      "xl": 12,
+      "pill": 9999
+    },
+    "shadows": {
+      "card_level_1": "0 8px 16px rgba(0, 0, 0, 0.10)",
+      "card_hover": "0 12px 24px rgba(0, 0, 0, 0.18)",
+      "nav_elevation": "0 2px 4px rgba(0, 0, 0, 0.24)",
+      "focus_ring": "0 0 0 2px rgba(255, 199, 44, 0.7)"
+    },
+    "surface_usage": {
+      "page_background": {
+        "color": "neutrals.gray-50",
+        "usage": "Default page fill and muted sections; pair with navy text."
+      },
+      "hero": {
+        "color": "brand.yellow",
+        "usage": "Hero band background with navy text, include supporting metrics row."
+      },
+      "card": {
+        "color": "neutrals.white",
+        "border": "neutrals.gray-100",
+        "shadow": "card_level_1",
+        "radius": "lg",
+        "padding": {
+          "vertical": 24,
+          "horizontal": 24
+        }
+      },
+      "card_highlight": {
+        "border": "brand.yellow",
+        "shadow": "card_hover",
+        "usage": "For active/highlighted cards or CTA cards."
+      },
+      "nav": {
+        "background": "brand.navy",
+        "text": "neutrals.white",
+        "shadow": "nav_elevation"
+      },
+      "footer": {
+        "background": "brand.navy_dark",
+        "text": "neutrals.white"
+      }
+    }
+  },
+  "components": {
+    "buttons": {
+      "variants": {
+        "primary": {
+          "background": "brand.navy",
+          "text": "neutrals.white",
+          "radius": "md",
+          "padding": "12px 24px",
+          "hover_bg": "brand.navy_dark",
+          "focus_shadow": "focus_ring"
+        },
+        "secondary": {
+          "background": "brand.yellow",
+          "text": "brand.navy",
+          "radius": "md",
+          "padding": "12px 24px",
+          "hover_bg": "brand.yellow_dark",
+          "focus_shadow": "focus_ring"
+        },
+        "ghost_on_dark": {
+          "background": "transparent",
+          "border": "1px solid white",
+          "text": "neutrals.white",
+          "radius": "md"
+        }
+      },
+      "sizes": {
+        "default": "font-size: 14px, line-height: 18px",
+        "small": "font-size: 12px, padding: 8px 16px",
+        "large": "font-size: 16px, padding: 16px 32px"
+      },
+      "states": {
+        "hover": "Use hover_bg for primary/secondary, lighten border for ghost.",
+        "pressed": "TranslateY(1px), slightly darker background.",
+        "disabled": "Opacity 0.5, cursor not-allowed, remove shadow."
+      }
+    },
+    "forms": {
+      "inputs": {
+        "appearance": "Rounded rectangle with radius md, border subtle gray, background white.",
+        "focus": "Border brand.navy, focus shadow focus_ring, ensure 2px outline offset.",
+        "states": {
+          "hover": "Border color brand.navy_light.",
+          "error": "Border danger, show icon or helper text.",
+          "disabled": "Background gray-100, text gray-600, cursor not-allowed."
+        }
+      },
+      "selects_textareas": "Mirror input styling; textareas blur radius 8px, retain padding 16px, allow stacking of helper copy."
+    },
+    "cards_panels": {
+      "default": "Use card surface tokens; include header with stacked title/meta, optional icon at top-left, CTA footer with full-width button.",
+      "inventory": "Use highlight border when representing trending/danger states."
+    },
+    "lists_tables_rows": {
+      "rules": [
+        "Use zebra shading (gray-50) only when differentiating sections; otherwise keep white background with gray-100 borders.",
+        "Hover state on rows changes background to gray-50 and adds pointer cursor.",
+        "Include status pills (see badges) for state indicators."
+      ],
+      "tables": "Full-width with collapsed borders; headings uppercase, semibold, navy text."
+    },
+    "modals_drawers_toasts": {
+      "modals": {
+        "background": "white",
+        "radius": "xl",
+        "shadow": "card_hover",
+        "padding": "32px",
+        "focus_trap": true,
+        "close_icon": "top-right, white circle, navy icon"
+      },
+      "drawers": {
+        "animation": "slide-in from right, 320px width desktop, 100% width mobile",
+        "overlay": "rgba(0,0,0,0.45)"
+      },
+      "toasts": {
+        "position": "bottom-right",
+        "background": "brand.navy",
+        "text": "neutrals.white",
+        "border_radius": "lg",
+        "icon": "semantic messaging icon (success/warning/danger)"
+      }
+    },
+    "navigation": {
+      "header": {
+        "layout": "Centered nav items with logo left, CTAs right.",
+        "height": 72,
+        "background": "brand.navy",
+        "link_style": "body text weight medium, white, uppercase letter spacing 0.08em."
+      },
+      "sidebar": {
+        "width": 280,
+        "background": "brand.navy_dark",
+        "text": "neutrals.white",
+        "active": "badge highlight, border-left brand.yellow."
+      },
+      "tabs": {
+        "style": "Pill tabs with background dark navy, active accent yellow.",
+        "spacing": "gap 16px, padding 8px 20px."
+      }
+    },
+    "badges_chips_pills_tags": {
+      "pill_label": {
+        "background": "semantic.badge_muted_bg",
+        "text": "semantic.badge_muted_text",
+        "radius": "pill",
+        "padding": "4px 10px",
+        "font": "eyebrow"
+      },
+      "status_pills": {
+        "success": {"background": "semantic.success", "text": "semantic.success-on"},
+        "warning": {"background": "semantic.warning", "text": "semantic.warning-on"},
+        "danger": {"background": "semantic.danger", "text": "semantic.danger-on"}
+      }
+    }
+  },
+  "interaction_feedback": {
+    "hover": "Slightly elevate cards and darken navy/primary buttons by 5%.",
+    "focus": "Use focus_ring shadow, always show outlines for keyboard users.",
+    "pressed": "Translate down 1px, use darker shade or inset shadow.",
+    "disabled": "Desaturate colors, reduce opacity to 0.5, ensure cursor not-allowed.",
+    "semantic_messages": {
+      "success": "Green background with white check icon; text same as success-on.",
+      "warning": "Yellow background with navy text, warn icon.",
+      "danger": "Red background with white text, danger icon."
+    }
+  },
+  "accessibility": {
+    "contrast": {
+      "minimum": "4.5:1 for normal text, 3:1 for large text.",
+      "hero": "Yellow (#FFC72C) on primary navy (#001B44) tests at 8.0:1 contrast.",
+      "body": "Primary body text (#0F172E) on background (#F5F6FA) remains above 10:1 contrast.",
+      "badges": "All semantic badges must have contrast > 4.5:1 against background."
+    },
+    "focus_visible": "Every interactive element must have focus_ring applied; outline must be 2px wide with 4px offset.",
+    "aria": {
+      "buttons": "Use aria-pressed=true/false for toggle and aria-labels for icon-only buttons.",
+      "modals": "Role=dialog, aria-modal=true, focus trapping, close button accessible with aria-label.",
+      "toasts": "Role=status with live=polite for success, assertive for danger."
+    }
+  },
+  "dos_and_donts": {
+    "dos": [
+      "Do maintain typography hierarchy: uppercase hero/section titles, semibold cards, regular body text.",
+      "Do use yellow accent to highlight hero CTAs and current navigation states.",
+      "Do keep cards consistent with card surface tokens and reuse spacing/padding tokens."
+    ],
+    "donts": [
+      "Don't introduce new colors outside the defined palette.",
+      "Don't reduce hero or section padding below prescribed values.",
+      "Don't add complex animations—use simple color/scale changes and focus shadows."
+    ]
+  }
+}
+
